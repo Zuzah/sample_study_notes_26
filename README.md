@@ -1,6 +1,23 @@
 # sample_study_notes_26
 AI Studies
 
+.github/workflows/skills-registry.yml:
+```yml
+name: Copilot skills registry
+on:
+  pull_request:
+    paths:
+      - ".github/skills/**"
+      - ".github/copilot-instructions.md"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/check-skills.sh
+```
+
+
 .github/scripts/check-skills.sh:
 
 ```sh

@@ -1,7 +1,45 @@
 # sample_study_notes_26
 AI Studies
 
-```txt
+```sh
+#!/usr/bin/env bash
+# Fails if .github/skills/ and the "## Skills" list in
+# .github/copilot-instructions.md disagree.
+set -uo pipefail
+
+instructions=".github/copilot-instructions.md"
+skills_dir=".github/skills"
+
+# Skill names listed as "- `name`: ..." under "## Skills"
+approved=$(awk '/^## Skills/{f=1; next} /^## /{f=0} f' "$instructions" \
+  | sed -nE 's/^- `([A-Za-z0-9_-]+)`.*/\1/p' | sort -u)
+
+# Skill folders that contain a SKILL.md
+present=""
+if [ -d "$skills_dir" ]; then
+  for f in "$skills_dir"/*/SKILL.md; do
+    [ -e "$f" ] || continue
+    present+="$(basename "$(dirname "$f")")"$'\n'
+  done
+fi
+present=$(printf '%s' "$present" | sort -u)
+
+status=0
+for s in $present; do
+  if ! grep -qx "$s" <<< "$approved"; then
+    echo "::error::Skill '$s' is in $skills_dir/ but is not approved. List it under '## Skills' in $instructions, or remove it."
+    status=1
+  fi
+done
+for s in $approved; do
+  if ! grep -qx "$s" <<< "$present"; then
+    echo "::error::'$s' is listed under '## Skills' but $skills_dir/$s/SKILL.md does not exist."
+    status=1
+  fi
+done
+
+[ "$status" -eq 0 ] && echo "Skills registry OK: $(printf '%s' "$approved" | grep -c . || true) approved skill(s)."
+exit "$status"
 ```
 
 ```txt

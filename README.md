@@ -1,6 +1,8 @@
 # sample_study_notes_26
 AI Studies
 
+Fenergo_RegCentral_EUEMIRExtract.sql and Fenergo_RegCentral_UKEMIRExtract.sql): the first column's alias changed from ed.id AS "FID" to COALESCE(ed.legacyfenergoid, ed.id) AS "fid", plus unrelated business-logic changes elsewhere (new CASE expressions for several fields, INNER JOIN→LEFT JOIN, a new WHERE clause, SELECT DISTINCT moved to the CTE) — none of which touch any other column's final alias.
+
 message:
 ```basb
 # Commit 1: instructions and skill removal

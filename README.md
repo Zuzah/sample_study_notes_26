@@ -2,6 +2,14 @@
 AI Studies
 
 ```txt
+  ### Adding a skill
+
+  1. Draft and test new skills as personal skills in ~/.copilot/skills/<name>/SKILL.md. When asked to create a skill, create it there by default, not in this repo, and tell the user how to propose it for the repo.
+  2. To propose it for the repo, move it to .github/skills/<name>/SKILL.md. The folder name must match the name in its frontmatter: lowercase letters, numbers and hyphens.
+  3. Register it under "Approved skills" as one line in exactly this format, replacing "none yet" for the first one: - `<name>`: when to use it
+  4. Run bash .github/scripts/check-skills.sh, then open a pull request. A skill is approved only when that pull request is merged.
+
+  Write this section as shown even when no skills exist yet.
 ```
 
 ```txt

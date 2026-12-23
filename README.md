@@ -1,6 +1,8 @@
 # sample_study_notes_26
 AI Studies
 
+.github/scripts/check-skills.sh:
+
 ```sh
 #!/usr/bin/env bash
 # Fails if .github/skills/ and the "## Skills" list in

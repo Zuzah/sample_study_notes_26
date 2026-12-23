@@ -1,6 +1,20 @@
 # sample_study_notes_26
 AI Studies
 
+message:
+```basb
+# Commit 1: instructions and skill removal
+git add .github/copilot-instructions.md
+git add -A .github/skills
+git commit -m "PFDAS-15301 Remove POC skills and add approved skills list"
+
+# Commit 2: the registry check
+git add .github/scripts/check-skills.sh .github/workflows/skills-registry.yml
+git commit -m "PFDAS-15301 Add skills registry check"
+
+git status
+```
+
 ```txt
 ---
 name: repo-instructions

@@ -1,5 +1,34 @@
 # sample_study_notes_26
-AI Studie
+AI Studies
+
+```txt
+## When to use what
+
+| Task | Loaded automatically | Skill | Agent |
+| --- | --- | --- | --- |
+| Any Python change | python.instructions.md | | |
+| Add or change an API endpoint | python.instructions.md | fastapi-endpoint | python-developer (optional) |
+| Larger Python feature or refactor | python.instructions.md | fastapi-endpoint if it adds endpoints | python-developer |
+```
+```txt
+Approved skills:
+- `fastapi-endpoint`: adding or changing an API endpoint
+```
+
+```txt
+## Agents
+
+Only the agents listed below are approved for this repo. If .github/agents/ contains an agent that is not listed, do not use it.
+
+Approved agents:
+- `python-developer`: larger Python features and refactors in this repo
+```
+cd ~/Development/fitch_ratings/Python/figpf-pf-api
+git mv .github/scripts/check-skills.sh .github/scripts/check-registry.sh
+
+DONE
+
+
 ```txt
 Read these reference files without changing them:
 COPILOT_HOME/FR-RWS-SF_PF_SOV_accelerator/COPILOT_HOME/skills/python/SKILL.md

@@ -2,6 +2,15 @@
 AI Studies
 
 ```txt
+Fix two rules, changing only .github/skills/fastapi-endpoint/SKILL.md and .github/instructions/python.instructions.md:
+
+1. Authentication: replace the absolute "never add an unauthenticated route" with what this repo does. Business routes use the dependency in app/middleware/domain_auth.py. Health and status routes in app/routers/healthcheck.py are intentionally public. If it is unclear which applies, ask the user.
+2. Imports: check pyproject.toml and the Ruff config for a rule on relative imports (such as TID252). If Ruff bans them, keep the rule and name the Ruff rule. If not, change the rule to "match the import style already used in the module you are editing".
+
+Show me the diff. Do not change any other file.
+```
+
+```txt
 4. Test each one. Start a fresh copilot session:
 
 • Automatic instructions: ask "Add a docstring to a function in app/main.py", then run /instructions. python.instructions.md should be listed.

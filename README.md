@@ -1,5 +1,18 @@
 # sample_study_notes_26
 AI Studie
+```txt
+Read these reference files without changing them:
+COPILOT_HOME/FR-RWS-SF_PF_SOV_accelerator/COPILOT_HOME/skills/python/SKILL.md
+COPILOT_HOME/FR-RWS-SF_PF_SOV_accelerator/COPILOT_HOME/skills/fastapi/SKILL.md
+COPILOT_HOME/FR-RWS-SF_PF_SOV_accelerator/COPILOT_HOME/skills/fastapi-router-py/SKILL.md
+COPILOT_HOME/FR-RWS-SF_PF_SOV_accelerator/COPILOT_HOME/agents/python-developer.md
+
+In Python/figpf-pf-api, create these, adapted to this repo. Treat .github/copilot-instructions.md and the code as the source of truth. Drop anything that does not apply. No personal paths, no other repos, no tools this repo does not use.
+1. .github/instructions/python.instructions.md with frontmatter applyTo: "**/*.py". Python practices for this repo, under 40 lines.
+2. .github/skills/fastapi-endpoint/SKILL.md combining fastapi and fastapi-router-py: steps to add or change an endpoint here (router in app/routers/, service in app/services/, register in app/main.py, tests in tests/, then the local test suite and Ruff on changed files). Frontmatter: name fastapi-endpoint, and a description saying when to use it.
+3. .github/agents/python-developer.agent.md with frontmatter name and description. It must follow copilot-instructions.md and python.instructions.md.
+Report what you kept, what you dropped and why. Do not edit any other file.
+```
 
 ```txt
 PFDAS-15301: Add Copilot instructions and approved skills check

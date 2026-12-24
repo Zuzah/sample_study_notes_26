@@ -23,8 +23,11 @@ Only the agents listed below are approved for this repo. If .github/agents/ cont
 Approved agents:
 - `python-developer`: larger Python features and refactors in this repo
 ```
+```baah
 cd ~/Development/fitch_ratings/Python/figpf-pf-api
 git mv .github/scripts/check-skills.sh .github/scripts/check-registry.sh
+```
+
 
 DONE
 

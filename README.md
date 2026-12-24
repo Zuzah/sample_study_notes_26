@@ -2,52 +2,13 @@
 AI Studies
 
 ```txt
-#!/usr/bin/env bash
-# Fails if .github/skills/ or .github/agents/ disagree with the approved
-# lists under "## Skills" and "## Agents" in .github/copilot-instructions.md.
-# Approved entries are bullet lines like: - `name`: when to use it
-set -uo pipefail
+4. Test each one. Start a fresh copilot session:
 
-instructions=".github/copilot-instructions.md"
-status=0
+• Automatic instructions: ask "Add a docstring to a function in app/main.py", then run /instructions. python.instructions.md should be listed.
+• Skill: ask "How would I add a GET endpoint that returns the app version?" It should follow fastapi-endpoint, using routers, services and include_router.
+• Agent: run /agent, pick python-developer, and ask the same question.
 
-approved_in() {  # names listed as "- `name`" under the given "## " heading
-  awk -v h="## $1" '$0==h{f=1; next} /^## /{f=0} f' "$instructions" \
-    | sed -nE 's/^- `([A-Za-z0-9_-]+)`.*/\1/p' | sort -u
-}
-
-compare() {  # $1 heading, $2 folder, $3 present names, $4 approved names
-  local s
-  for s in $3; do
-    grep -qx "$s" <<< "$4" || { echo "::error::'$s' is in $2/ but is not approved. Add a line like: - \`$s\`: when to use it  under '## $1' in $instructions, or remove it."; status=1; }
-  done
-  for s in $4; do
-    grep -qx "$s" <<< "$3" || { echo "::error::'$s' is listed under '## $1' but is missing from $2/."; status=1; }
-  done
-}
-
-skills=""
-for f in .github/skills/*/SKILL.md; do [ -e "$f" ] && skills+="$(basename "$(dirname "$f")")"$'\n'; done
-agents=""
-for f in .github/agents/*.agent.md; do [ -e "$f" ] && agents+="$(basename "$f" .agent.md)"$'\n'; done
-
-approved_skills=$(approved_in "Skills")
-approved_agents=$(approved_in "Agents")
-compare "Skills" ".github/skills" "$(printf '%s' "$skills" | sort -u)" "$approved_skills"
-compare "Agents" ".github/agents" "$(printf '%s' "$agents" | sort -u)" "$approved_agents"
-
-if [ "$status" -eq 0 ]; then
-  echo "Registry OK: $(printf '%s' "$approved_skills" | grep -c . || true) skill(s), $(printf '%s' "$approved_agents" | grep -c . || true) agent(s) approved."
-fi
-exit "$status"
-```
-
-
-```txt
-Approved skills:
-- `fastapi-endpoint`: adding or changing an API endpoint
-```
-
+Save the answers in demo/. Then commit (PFDAS-15301 Add Python instructions, fastapi-endpoint skill and python-developer agent), push, and comment on the pull request.
 ```txt
 ## Agents
 
